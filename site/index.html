@@ -301,6 +301,7 @@
 <body>
 <div class="wrap" id="app"><div class="spin"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="gifts.js"></script>
 <script>
 (function () {
   "use strict";
@@ -620,6 +621,8 @@
       '<div class="voted" id="votedBox" hidden><p class="sub2">내가 고른 쪽은</p><span class="mine" id="mineText">—</span><p class="sub2" id="mineMsg"></p><span class="gift-mini" id="giftMini"></span></div>' +
       '<div class="voted" id="closedBox" hidden><span class="mine">투표가 마감됐어요 🙏</span><p class="sub2">결과 발표를 기다려 주세요!</p></div></section>' +
 
+      '<section class="card" id="giftCard" hidden></section>' +
+
       '<section class="card" id="wallCard" hidden><div class="card-head"><h2 class="card-title">💬 다들 이렇게 봤어요</h2><span class="live">공감돼요 ♥</span></div>' +
       '<div id="wall"></div><div class="quiet" id="quietBox" hidden><div class="quiet-head"><h3 class="quiet-title">🗳️ 조용히 한 표</h3><span class="quiet-count" id="quietCount"></span></div><div class="chips" id="quiet"></div></div></section>' +
 
@@ -771,6 +774,8 @@
     $("voteForm").hidden = open || closed;
     $("closedBox").hidden = open || !closed;
     $("votedBox").hidden = !open;
+    $("giftCard").hidden = !open || !window.GiftPicks;
+    if (open && window.GiftPicks) GiftPicks.mount($("giftCard"));
     if (open) {
       var mv = P.myVote, me = $("mineText");
       me.textContent = FACE[mv.choice] + " " + LABEL[mv.choice]; me.className = "mine " + mv.choice;

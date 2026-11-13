@@ -360,6 +360,9 @@
     </div>
   </section>
 
+  <!-- 선물 추천 -->
+  <section class="card" id="giftCard" hidden></section>
+
   <!-- 한마디 -->
   <section class="card" id="wallCard" hidden>
     <div class="card-head">
@@ -383,6 +386,7 @@
   <p class="foot">현명 &amp; 현주 · 럭키를 기다리며</p>
 </div>
 
+<script src="gifts.js"></script>
 <script>
 (function () {
   "use strict";
@@ -435,6 +439,8 @@
     $("lockCard").hidden = open;
     $("revealCard").hidden = !open;
     $("tallyCard").hidden = !open;
+    $("giftCard").hidden = !open || !window.GiftPicks;
+    if (open && window.GiftPicks) GiftPicks.mount($("giftCard"));
     if (!open) $("wallCard").hidden = true;
     renderDday();
   }
