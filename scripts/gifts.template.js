@@ -2,6 +2,7 @@
    이 파일은 scripts/sync-gifts.mjs가 만든다. 직접 고치지 말고 scripts/gifts.template.js를 고친 뒤 다시 실행. */
 (function () {
   var GIFTS = /*__GIFTS__*/[];
+  var DISCLOSURE = /*__DISCLOSURE__*/"";
   var COUNT = 3;
   // 가격대 버튼. min 이상 max 미만. 아무것도 안 고르면 전체(가격 없는 상품 포함).
   var ALL = {};
@@ -31,7 +32,8 @@
     ".gp-go{flex:none;font-size:12px;font-weight:700;color:var(--gift);white-space:nowrap}" +
     ".gp-more{margin-left:auto;font:inherit;font-size:12px;font-weight:700;cursor:pointer;color:var(--ink-2);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px}" +
     ".gp-more:hover{color:var(--ink);border-color:var(--ink-2)}" +
-    ".gp-note{margin:12px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}";
+    ".gp-note{margin:12px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}" +
+    ".gp-disc{margin:0 0 12px;padding:8px 10px;border-radius:10px;background:#fff4e0;border:1px solid #f3c98b;color:#7a4a00;font-size:12.5px;font-weight:700;line-height:1.5}";
 
   function addStyle() {
     if (document.getElementById("gp-style")) return;
@@ -105,6 +107,8 @@
     head.appendChild(more);
     container.appendChild(head);
     container.appendChild(el("p", "gp-sub", "태어날 아기에게 이런 선물은 어때요?"));
+    // 쿠팡 파트너스 고지는 링크보다 먼저, 눈에 띄게 (공정위 추천·보증 심사지침, 쿠팡 파트너스 공지 160)
+    container.appendChild(el("p", "gp-disc", DISCLOSURE));
 
     var ranges = el("div", "gp-ranges");
     ranges.setAttribute("role", "group");
@@ -127,7 +131,7 @@
     });
     container.appendChild(ranges);
     container.appendChild(list);
-    container.appendChild(el("p", "gp-note", "가격은 조사 시점 기준이라 실제 판매가와 다를 수 있어요. 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."));
+    container.appendChild(el("p", "gp-note", "가격은 조사 시점 기준이라 실제 판매가와 다를 수 있어요."));
     more.addEventListener("click", function () { fill(list, current); });
     fill(list, current);
   }
