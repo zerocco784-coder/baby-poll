@@ -512,8 +512,9 @@
     app.innerHTML =
       head("New Page", '투표 페이지 <span class="lucky">만들기</span>', '') +
       '<section class="card">' +
-      '<div class="group"><label class="label" for="fBaby">태명 <span class="hint">필수</span></label><input class="field" id="fBaby" maxlength="20" placeholder="예) 럭키, 튼튼이"></div>' +
-      '<div class="group"><label class="label" for="fParents">엄마 아빠 이름 <span class="hint">선택</span></label><input class="field" id="fParents" maxlength="40" placeholder="예) 현명 ♥ 현주"></div>' +
+      '<div class="group"><label class="label" for="fBaby">태명 <span class="hint">필수</span></label><input class="field" id="fBaby" maxlength="20" placeholder="예) 튼튼이, 사랑이"></div>' +
+      '<div class="group"><label class="label" for="fParents">엄마 아빠 이름 <span class="hint">선택</span></label><input class="field" id="fParents" maxlength="40" placeholder="예) 엄마 ♥ 아빠"></div>' +
+      '<p class="muted">🔗 투표 링크를 받은 사람은 로그인하지 않아도 태명, 이름, 사진을 볼 수 있어요. 알려져도 괜찮은 내용만 적어 주세요.</p>' +
       '<div class="group"><span class="label">초음파 / 표지 사진 <span class="hint">선택</span></span>' + filePicker("fCover", "사진 고르기", "초음파 사진을 추천해요", "image/*", "🩻") + '</div>' +
       '<div class="group"><label class="label" for="fIntro">한마디 <span class="hint">선택</span></label><textarea class="field" id="fIntro" maxlength="200" placeholder="이름 적고 한 표만 주세요. 이유도 남겨주시면 더 좋고요 😊"></textarea></div>' +
       '<div class="group two"><div><label class="label" for="fReveal">결과 발표일</label><input class="field" id="fReveal" type="date"></div>' +
@@ -607,7 +608,7 @@
       '<section class="card" id="voteCard"><div id="voteForm">' +
       '<div class="card-head"><h2 class="card-title">✍️ 내 한 표</h2></div>' +
       '<div id="loginGate" class="center"' + (me() ? ' hidden' : '') + '>' + kakaoBtn("voteLogin", "카카오로 로그인하고 투표하기") +
-      '<p class="fineprint">한 사람 한 표를 위해 카카오 로그인이 필요해요<br>닉네임만 사용하고 다른 곳에 쓰지 않아요 · <a href="#/privacy">개인정보 처리방침</a></p></div>' +
+      '<p class="fineprint">한 사람 한 표를 위해 카카오 로그인이 필요해요<br>투표하면 이름, 고른 쪽, 한마디가 링크를 받은 사람에게 보여요 · <a href="#/privacy">개인정보 처리방침</a></p></div>' +
       '<div id="voteFields"' + (me() ? '' : ' hidden') + '>' +
       '<div class="group"><span class="label">이름 표시' + (p.gift ? ' <span class="hint">선물 드릴 때 필요해요</span>' : '') + '</span>' +
       '<div class="seg"><button type="button" class="seg-btn" data-nt="kakao" aria-pressed="true">카카오 닉네임<b id="kNick"></b></button><button type="button" class="seg-btn" data-nt="real" aria-pressed="false">실명으로<b>직접 입력</b></button></div>' +
@@ -617,7 +618,7 @@
       '<button type="button" class="pick" data-choice="son" aria-pressed="false"><span class="tick" aria-hidden="true">✓</span><span class="face" aria-hidden="true">👦</span><span class="nm">아들</span></button></div></div>' +
       '<div class="group"><label class="label" for="msg">이유 <span class="hint">안 써도 돼요</span></label><textarea class="field" id="msg" maxlength="80" placeholder="엄마가 단 걸 좋아하면 딸이래요 🍰"></textarea></div>' +
       '<button type="button" class="submit" id="submit" disabled>투표하기</button><p class="note" id="note">불러오는 중…</p>' +
-      '<p class="fineprint">한 번 투표하면 바꿀 수 없어요</p></div></div>' +
+      '<p class="fineprint">한 번 투표하면 바꿀 수 없어요<br>이름, 고른 쪽, 이유는 링크를 가진 사람 누구나 볼 수 있어요</p></div></div>' +
       '<div class="voted" id="votedBox" hidden><p class="sub2">내가 고른 쪽은</p><span class="mine" id="mineText">—</span><p class="sub2" id="mineMsg"></p><span class="gift-mini" id="giftMini"></span></div>' +
       '<div class="voted" id="closedBox" hidden><span class="mine">투표가 마감됐어요 🙏</span><p class="sub2">결과 발표를 기다려 주세요!</p></div></section>' +
 
@@ -628,6 +629,7 @@
 
       '<div class="share"><button type="button" class="ghost" id="copyLink">🔗 투표 링크 복사</button>' +
       (token ? '<a class="ghost" href="#/a/' + esc(p.id) + '/' + esc(token) + '">⚙️ 관리하기</a>' : '') + '</div>' +
+      '<p class="muted center">투표 링크를 받은 사람은 누구나 이 페이지를 볼 수 있어요. 전체 공개되는 곳에는 올리지 마세요.</p>' +
       '<p class="foot">나도 우리 아기 투표 만들기 → <a href="#/new">만들러 가기</a></p>' + authBar();
 
     var picks = Array.prototype.slice.call(document.querySelectorAll(".pick"));
@@ -895,10 +897,10 @@
       (fresh ? '<section class="card okbox"><div class="ic">🎉</div><p class="t">페이지가 만들어졌어요!</p><p class="d">아래 투표 링크를 단톡방에 공유하세요</p></section>' : '') +
 
       '<section class="card"><div class="card-head"><h2 class="card-title">🔗 링크</h2></div>' +
-      '<div class="group"><span class="label">투표 링크 <span class="hint">지인들에게 공유</span></span>' + linkBox("lnkPoll", pollUrl(p.id)) + '</div>' +
+      '<div class="group"><span class="label">투표 링크 <span class="hint">지인들에게 공유</span></span>' + linkBox("lnkPoll", pollUrl(p.id)) + '<div class="warnbox">👀 투표 링크는 사실상 공개예요. 받은 사람은 로그인하지 않아도 사진, 투표한 사람 이름, 고른 쪽, 한마디를 볼 수 있어요. 다시 전달될 수도 있으니 아는 사람에게만 보내세요.</div></div>' +
       (A.token === "-" ? '<p class="muted">🔐 카카오 계정으로 관리 중이에요. 같은 카카오 계정으로 로그인하면 어느 폰에서든 관리할 수 있어요.</p>' :
       '<div class="group"><span class="label">관리 링크 <span class="hint">나만 간직</span></span>' + linkBox("lnkAdmin", adminUrl(p.id, A.token)) +
-      '<div class="warnbox">⚠️ 관리 링크는 로그인 대신이에요. ' + (p.owner_id ? '카카오 계정으로도 관리할 수 있지만, 링크도 꼭 저장해 두세요.' : '잃어버리면 결과를 공개할 수 없으니 카톡 나에게 보내기 등으로 꼭 저장해 두세요.') + ' 남에게 주면 그 사람도 수정할 수 있어요.</div></div>') +
+      '<div class="warnbox">⚠️ 관리 링크는 로그인 대신이에요. ' + (p.owner_id ? '카카오 계정으로도 관리할 수 있지만, 링크도 꼭 저장해 두세요.' : '잃어버리면 결과를 공개할 수 없으니 카톡 나에게 보내기 등으로 꼭 저장해 두세요.') + ' <b>남에게 주면 안 돼요.</b> 이 링크를 가진 사람은 내용을 고치고, 결과를 공개하고, 페이지를 지울 수 있어요.</div></div>') +
       '<div class="share" style="margin-top:14px"><a class="ghost" href="#/p/' + esc(p.id) + '">👀 투표 페이지 보기</a></div></section>' +
 
       '<section class="card"><div class="card-head"><h2 class="card-title">📊 현황</h2></div>' +
@@ -906,7 +908,8 @@
       (entries.length ? '<p class="names">' + entries.map(function (v) { return esc(v.nickname) + (v.choice === "daughter" ? "👧" : "👦"); }).join(" · ") + '</p>' : '<p class="muted">아직 투표가 없어요</p>') + '</section>' +
 
       '<section class="card"><div class="card-head"><h2 class="card-title">🎬 결과 공개</h2>' + (revealed ? '<span class="badge-on" style="margin-left:auto">공개 중 · ' + LABEL[p.answer] + '</span>' : '') + '</div>' +
-      '<div class="group"><span class="label">공개 영상 / 사진 <span class="hint">최대 50MB · 투표한 사람만 볼 수 있어요</span></span>' +
+      '<div class="group"><span class="label">공개 영상 / 사진 <span class="hint">최대 50MB · 투표한 사람에게 보여줘요</span></span>' +
+      '<p class="muted">올린 파일은 그 파일의 주소를 아는 사람이라면 투표하지 않아도 열 수 있어요.</p>' +
       filePicker("rFile", p.reveal_path ? "올라간 파일 바꾸기" : "영상 고르기", p.reveal_path ? "이미 올라가 있어요 ✓" : "풍선 터뜨리는 영상 등", "video/*,image/*", p.reveal_path ? "✅" : "🎬") +
       '<button type="button" class="ghost" id="rUpload" style="margin-top:10px" hidden>⬆️ 이 파일 올리기</button></div>' +
       '<div class="group"><span class="label">정답</span><div class="picks">' +
@@ -994,13 +997,13 @@
     setTitle("개인정보 처리방침");
     var li = function (t, d) { return '<div class="group"><b>' + t + '</b><p class="muted" style="margin-top:4px">' + d + '</p></div>'; };
     app.innerHTML = head("Privacy", "개인정보 처리방침", "") + '<section class="card">' +
-      li("1. 수집하는 항목", "카카오 로그인 시: 카카오 닉네임, 프로필 사진(선택), 이메일(선택), 카카오 회원번호<br>투표 시: 표시 이름(카카오 닉네임 또는 직접 입력한 실명), 선택(딸/아들), 남긴 한마디<br>페이지를 만들 때: 태명, 부모 이름, 소개글, 올린 사진·영상") +
+      li("1. 수집하는 항목", "카카오 로그인 시: 카카오 닉네임, 프로필 사진(선택), 이메일(선택), 카카오 회원번호<br>투표 시: 표시 이름(카카오 닉네임 또는 직접 입력한 실명), 선택(딸/아들), 남긴 한마디<br>페이지를 만들 때: 태명, 부모 이름, 소개글, 선물 안내, 발표일과 마감 시각, 정답, 올린 사진·영상<br>이 브라우저에 저장하는 것: 내가 만든 페이지 목록과 관리 열쇠, 로그인 상태, 하트를 누른 기기를 구분하는 무작위 번호") +
       li("2. 이용 목적", "한 사람 한 표 투표, 투표 결과·한마디 표시, 페이지 관리(내 페이지 목록), 정답자 명단 정리") +
-      li("3. 보관 기간", "페이지를 삭제하면 그 페이지의 투표·한마디가 함께 지워져요. 로그인 정보는 탈퇴(삭제) 요청 시 지체 없이 지워요.") +
-      li("4. 제3자 제공", "수집한 정보를 다른 곳에 제공하거나 판매하지 않아요. 투표 결과는 해당 페이지 링크를 받은 사람에게만 보여요.") +
-      li("5. 처리 위탁 및 국외 저장", "데이터 저장: Supabase(싱가포르 리전) · 웹 호스팅: Vercel(미국) · 로그인: 카카오") +
-      li("6. 삭제 요청 · 문의", "내 투표나 로그인 정보를 지우고 싶으면 아래 메일로 요청해 주세요. 카카오톡 설정에서 이 앱과의 연결을 끊어도 로그인 정보와 투표가 자동으로 지워져요.<br>개인정보 보호책임자 · 문의: 오현명 (<a href=\"mailto:zerocco@nate.com\">zerocco@nate.com</a>)") +
-      '<p class="muted">시행일: 2026년 10월 20일</p></section><p class="foot"><a href="#/">← 처음으로</a></p>';
+      li("3. 보관 기간", "투표 페이지는 만든 사람이 지울 때까지 보관해요. 페이지를 삭제하면 그 페이지의 투표·한마디가 함께 지워져요. 올린 사진·영상 파일은 페이지를 삭제해도 저장소에 남을 수 있으니, 지우고 싶으면 아래로 요청해 주세요. 로그인 정보는 삭제 요청을 받으면 지체 없이 지워요.") +
+      li("4. 누가 볼 수 있나요 (제3자 제공)", "수집한 정보를 판매하지 않아요. 투표 링크를 가진 사람은 로그인하지 않아도 페이지 내용과 투표한 사람의 표시 이름, 고른 쪽, 한마디를 볼 수 있어요. 올린 사진·영상은 파일 주소를 아는 사람이 열 수 있어요. 선물 추천의 쿠팡 버튼을 누르면 쿠팡으로 이동해요.") +
+      li("5. 처리 위탁 및 국외 저장", "데이터베이스, 로그인 정보, 사진·영상 보관: Supabase(싱가포르 리전). 페이지를 만들거나 로그인하거나 투표할 때 암호화된 연결로 보내고, 3번의 기간 동안 보관해요.<br>웹 호스팅: GitHub Pages(미국 GitHub, Inc.). 접속 주소(IP) 같은 접속 정보를 처리해요.<br>글꼴과 로그인 도구 파일: Google Fonts, jsDelivr. 화면을 열 때 접속 주소가 전달돼요.<br>로그인: 카카오<br>국외 보관을 원하지 않으면 로그인하거나 투표하지 않으면 돼요.") +
+      li("6. 삭제 요청 · 문의", "내 투표, 로그인 정보, 올린 파일을 지우고 싶으면 아래 메일로 요청해 주세요.<br>개인정보 보호책임자 · 문의: 오현명 (<a href=\"mailto:zerocco@nate.com\">zerocco@nate.com</a>)") +
+      '<p class="muted">시행일: 2026년 12월 24일</p></section><p class="foot"><a href="#/">← 처음으로</a></p>';
   }
 
   /* ---------- 라우터 ---------- */
